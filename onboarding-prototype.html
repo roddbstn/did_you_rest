@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>안전지대 - 온보딩</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="onboarding.css">
+</head>
+
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+                <span>📶</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <div class="screen-container">
+            <!-- Screen 0: Splash -->
+            <div class="screen screen-dark active" id="splash">
+                <div></div>
+                <div class="logo logo-vertical">
+                    <svg width="140" height="140" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#1A1A1F" />
+                        <defs>
+                            <radialGradient id="halo-gradient-splash" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#A8E6CF" stop-opacity="0.6" />
+                                <stop offset="60%" stop-color="#A8E6CF" stop-opacity="0.2" />
+                                <stop offset="100%" stop-color="#A8E6CF" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="16" cy="19" r="16" fill="url(#halo-gradient-splash)" />
+                        <path d="M16 11C10 11 5 15 5 21C5 25 10 27 16 27C22 27 27 25 27 21C27 15 22 11 16 11Z"
+                            fill="#B2EBD3" />
+                        <circle cx="14" cy="21" r="0.8" fill="#2D4A3E" />
+                        <circle cx="14.2" cy="20.8" r="0.4" fill="white" />
+                        <circle cx="18" cy="21" r="0.8" fill="#2D4A3E" />
+                        <circle cx="18.2" cy="20.8" r="0.4" fill="white" />
+                        <ellipse cx="10" cy="16" rx="2.5" ry="1.5" fill="#D1F5E6" transform="rotate(-15, 10, 16)" />
+                        <ellipse cx="22" cy="17" rx="1.5" ry="0.8" fill="#D1F5E6" transform="rotate(10, 22, 17)" />
+                    </svg>
+                    <span>안전지대</span>
+                </div>
+                <div></div>
+            </div>
+
+            <!-- Screen 1: Empathy -->
+            <div class="screen screen-dark" id="empathy">
+                <!-- Amber glow effect -->
+                <div class="amber-glow"></div>
+
+                <div></div>
+                <div class="empathy-content">
+                    <p class="empathy-text">
+                        오늘 하루, 내 마음보다<br>
+                        해야 할 일을<br>
+                        먼저 챙기지 않으셨나요?
+                    </p>
+                </div>
+                <div class="empathy-button-container">
+                    <button class="btn-empathy" onclick="nextScreen('empathy', 'rule')">네, 조금 지쳤어요</button>
+                </div>
+            </div>
+
+            <!-- Screen 2: Rule -->
+            <div class="screen screen-dark" id="rule">
+                <div></div>
+                <div class="rule-content">
+                    <div class="character-container rule-character-reveal">
+                        <div class="character character-glow" id="rule-character">
+                            <div class="character-body">
+                                <div class="eyes">
+                                    <div class="eye"></div>
+                                    <div class="eye"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rule-text-container">
+                        <div class="title-dark rule-text-reveal rule-text-1">
+                            여기는 당신을 위한<br>
+                            안전지대예요.
+                        </div>
+                        <div class="subtitle-dark rule-text-reveal rule-text-2">
+                            평가도, 경쟁도, 목표도 없어요.<br>
+                            그냥 당신만 있으면 돼요.
+                        </div>
+                    </div>
+                </div>
+                <div class="tap-indicator-dark rule-tap-reveal" onclick="nextScreen('rule', 'promise')">화면을 탭해서 계속하기
+                </div>
+            </div>
+
+            <!-- Screen 3: Promise -->
+            <div class="screen screen-dark" id="promise">
+                <div></div>
+                <div class="rule-content">
+                    <div class="character-container">
+                        <div class="shield-dark"></div>
+                        <div class="character character-glow">
+                            <div class="character-body">
+                                <div class="eyes">
+                                    <div class="eye"></div>
+                                    <div class="eye"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rule-text-container">
+                        <div class="title-dark" style="font-size: 22px; line-height: 1.6;">
+                            쉬는 게 여전히<br>
+                            불안하신가요?
+                        </div>
+                        <div class="subtitle-dark" style="font-size: 16px;">
+                            불안함이 들어오지 못하도록<br>
+                            문을 지키고 있을게요.
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-dark primary full" onclick="nextScreen('promise', 'ritual')">안전지대 입장하기</button>
+            </div>
+
+            <!-- Screen 4: Ritual (Modal) -->
+            <div class="screen screen-dark" id="ritual">
+                <div class="character-container">
+                    <div class="character character-glow">
+                        <div class="character-body">
+                            <div class="eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-overlay show" id="ritual-modal">
+                    <div class="modal">
+                        <div class="modal-icon">🔔</div>
+                        <div class="modal-text">
+                            충분히 쉬고 나시면,<br>
+                            가장 부드러운 소리로<br>
+                            깨워드릴게요.
+                        </div>
+                        <button class="modal-btn" onclick="nextScreen('ritual', 'home')">알겠어요</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Home -->
+            <div class="screen screen-dark" id="home">
+                <div class="daily-record-dark">
+                    <div class="date-display" id="today-date">1월 21일</div>
+                    <div class="rest-time-display" id="rest-time-text">0분 쉬었어요</div>
+                </div>
+
+                <!-- Weekly Rest History -->
+                <div class="weekly-history-container">
+                    <div class="weekly-history-scroll" id="weekly-scroll">
+                        <!-- Past days -->
+                        <div class="day-card past">
+                            <div class="day-label">일</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 100%;"></div>
+                            </div>
+                            <div class="day-time">25분</div>
+                        </div>
+                        <div class="day-card past">
+                            <div class="day-label">월</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 60%;"></div>
+                            </div>
+                            <div class="day-time">12분</div>
+                        </div>
+                        <div class="day-card past">
+                            <div class="day-label">화</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 80%;"></div>
+                            </div>
+                            <div class="day-time">18분</div>
+                        </div>
+
+                        <!-- Today (center) -->
+                        <div class="day-card today" id="today-card">
+                            <div class="day-label">오늘</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 0%;"></div>
+                            </div>
+                            <div class="day-time">0분</div>
+                        </div>
+
+                        <!-- Future days -->
+                        <div class="day-card future">
+                            <div class="day-label">목</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 0%;"></div>
+                            </div>
+                            <div class="day-time">-</div>
+                        </div>
+                        <div class="day-card future">
+                            <div class="day-label">금</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 0%;"></div>
+                            </div>
+                            <div class="day-time">-</div>
+                        </div>
+                        <div class="day-card future">
+                            <div class="day-label">토</div>
+                            <div class="day-bar-container">
+                                <div class="day-bar" style="height: 0%;"></div>
+                            </div>
+                            <div class="day-time">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="home-content-dark">
+                    <div class="welcome-bubble-dark">오셨군요. 기다리고 있었어요.</div>
+                    <div class="character character-glow">
+                        <div class="character-body">
+                            <div class="eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="rest-button-dark" onclick="startRestFlow()">휴식 시작</button>
+                </div>
+                <div></div>
+            </div>
+
+            <!-- Screen 6: Rest Timer Selection -->
+            <div class="screen screen-dark" id="rest-timer">
+                <div></div>
+                <div class="rule-content">
+                    <div class="rule-text-container">
+                        <div class="title-dark" style="font-size: 24px;">
+                            얼마나 쉬실래요?
+                        </div>
+                        <div class="subtitle-dark" style="font-size: 16px; margin-top: 12px;">
+                            편한 시간을 골라주세요
+                        </div>
+                    </div>
+                    <div class="timer-options">
+                        <button class="timer-option" onclick="startRest(3)">3분</button>
+                        <button class="timer-option" onclick="startRest(5)">5분</button>
+                        <button class="timer-option" onclick="startRest(10)">10분</button>
+                    </div>
+                    <!-- Custom Timer Picker -->
+                    <div class="custom-timer-section">
+                        <div class="custom-timer-label">직접 설정하기</div>
+                        <div class="scroll-picker-container">
+                            <div class="scroll-picker" id="minute-picker">
+                                <div class="picker-highlight"></div>
+                                <div class="picker-scroll" id="picker-scroll">
+                                    <!-- Generated by JS: 1-30 minutes -->
+                                </div>
+                            </div>
+                            <span class="picker-unit">분</span>
+                            <button class="picker-start-btn" onclick="startPickerRest()">시작</button>
+                        </div>
+                    </div>
+                </div>
+                <div></div>
+            </div>
+
+            <!-- Screen 7: Rest Active -->
+            <div class="screen screen-dark" id="rest-active">
+                <div></div>
+                <div class="rule-content">
+                    <div class="character-container">
+                        <div class="character character-glow character-sleeping">
+                            <div class="character-body">
+                                <div class="eyes">
+                                    <div class="eye eye-closed"></div>
+                                    <div class="eye eye-closed"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rule-text-container">
+                        <div class="timer-display" id="timer-display">5:00</div>
+                        <div class="subtitle-dark" style="font-size: 16px; margin-top: 12px;">
+                            편안히 쉬세요
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-dark full" onclick="skipRest()">그만 쉬기</button>
+            </div>
+
+            <!-- Screen 8: Rest Complete -->
+            <div class="screen screen-dark" id="rest-complete">
+                <div class="completion-notification" id="completion-notification">
+                    🌿 휴식이 완료되었어요!
+                </div>
+                <div class="rule-content">
+                    <div class="character-container">
+                        <div class="character character-glow character-happy" id="complete-character">
+                            <div class="character-body">
+                                <div class="eyes">
+                                    <div class="eye eye-happy"></div>
+                                    <div class="eye eye-happy"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rule-text-container">
+                        <div class="title-dark" style="font-size: 26px;">
+                            잘 쉬셨어요! 🎉
+                        </div>
+                        <div class="rest-stats">
+                            <div class="rest-stat-item">
+                                <span class="stat-label">휴식 시간</span>
+                                <span class="stat-value" id="completed-rest-time">5분</span>
+                            </div>
+                        </div>
+                        <div class="subtitle-dark" style="font-size: 16px; margin-top: 12px;">
+                            마음도 함께 충전되었어요
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-dark primary full" onclick="backToHome()">홈으로 돌아가기</button>
+            </div>
+
+            <!-- Progress Dots -->
+            <div class="progress-dots-dark" id="progress">
+                <div class="dot-dark active" data-screen="0"></div>
+                <div class="dot-dark" data-screen="1"></div>
+                <div class="dot-dark" data-screen="2"></div>
+                <div class="dot-dark" data-screen="3"></div>
+                <div class="dot-dark" data-screen="5"></div>
+                <div class="dot-dark" data-screen="6"></div>
+                <div class="dot-dark" data-screen="7"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="onboarding.js"></script>
+</body>
+
+</html>
